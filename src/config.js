@@ -21,6 +21,7 @@ export const config = {
   // rendering
   glow: true, // additive glow vs plain dots
   trailFade: 0.25, // alpha of the fade rect per frame (1 = no trails)
+  palette: 'aurora', // color scheme, see PALETTES in render.js
 
   // fixed timestep
   dt: 1 / 120,

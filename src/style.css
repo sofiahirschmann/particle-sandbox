@@ -126,6 +126,34 @@ input[type='range'] {
   justify-content: space-between;
 }
 
+.swatch {
+  flex: 1;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(120, 130, 180, 0.25);
+}
+
+.swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #fff inset;
+}
+
+.swatch[data-palette='aurora'] {
+  background: linear-gradient(90deg, #3d5eff, #43e8c3);
+}
+
+.swatch[data-palette='pink'] {
+  background: linear-gradient(90deg, #ff2d9e, #ffb8ec);
+}
+
+.swatch[data-palette='ember'] {
+  background: linear-gradient(90deg, #ff3b1f, #ffd166);
+}
+
+.swatch[data-palette='mono'] {
+  background: linear-gradient(90deg, #6a6a6a, #ffffff);
+}
+
 .check {
   display: flex;
   align-items: center;

@@ -33,4 +33,5 @@ npm run dev
 
 - **Click / touch and drag** — attract particles (or repel, via the mode toggle)
 - **Sliders** — particle count, gravity, mouse force, bounciness, trail fade
+- **Color schemes** — aurora, pink, ember, or mono; speed still maps to brightness within each
 - **Toggles** — particle collisions on/off, glow vs. minimal dots

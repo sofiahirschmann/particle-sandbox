@@ -3,6 +3,14 @@ import { config } from './config.js';
 const BUCKETS = 24; // speed -> color quantization levels
 const BG = { r: 10, g: 10, b: 18 }; // #0a0a12
 
+// Each palette lerps [slow, fast] in HSL; fast always trends bright/hot.
+export const PALETTES = {
+  aurora: { hue: [225, 160], sat: [100, 60], light: [55, 95] },
+  pink: { hue: [330, 300], sat: [100, 55], light: [55, 92] },
+  ember: { hue: [5, 55], sat: [100, 75], light: [50, 92] },
+  mono: { hue: [0, 0], sat: [0, 0], light: [45, 100] },
+};
+
 // Draws engine state to a 2D canvas. Particles are counting-sorted into
 // speed-based color buckets each frame (typed arrays, no allocation) so the
 // canvas state changes only BUCKETS times per frame instead of once per
@@ -24,16 +32,19 @@ export class Renderer {
     this.colors = new Array(BUCKETS);
     this.sprites = new Array(BUCKETS);
     this.spriteRadius = 0;
+    this.paletteName = '';
     this.buildPalette();
   }
 
-  // cool blue -> cyan -> hot white as speed rises
+  // slow -> fast maps across the active palette's HSL ramp
   buildPalette() {
+    this.paletteName = config.palette;
+    const p = PALETTES[config.palette] ?? PALETTES.aurora;
     for (let b = 0; b < BUCKETS; b++) {
       const t = b / (BUCKETS - 1);
-      const hue = 225 - t * 65; // 225 (blue) down to 160 (spring green)
-      const sat = 100 - t * 40;
-      const light = 55 + t * 40;
+      const hue = p.hue[0] + (p.hue[1] - p.hue[0]) * t;
+      const sat = p.sat[0] + (p.sat[1] - p.sat[0]) * t;
+      const light = p.light[0] + (p.light[1] - p.light[0]) * t;
       this.colors[b] = `hsl(${hue} ${sat}% ${light}%)`;
     }
   }
@@ -80,7 +91,12 @@ export class Renderer {
     const n = config.particleCount;
     const { x, y, px, py } = engine;
 
-    if (this.spriteRadius !== config.particleRadius) this.buildSprites();
+    if (this.paletteName !== config.palette) {
+      this.buildPalette();
+      this.buildSprites();
+    } else if (this.spriteRadius !== config.particleRadius) {
+      this.buildSprites();
+    }
 
     // trail fade: translucent background rect instead of a full clear
     ctx.globalCompositeOperation = 'source-over';

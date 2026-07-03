@@ -55,6 +55,19 @@ export function attachUI(engine) {
   });
   bindings.push(syncMode);
 
+  const swatches = document.querySelectorAll('.swatch');
+  const syncPalette = () => {
+    for (const s of swatches) s.classList.toggle('active', s.dataset.palette === config.palette);
+  };
+  syncPalette();
+  for (const s of swatches) {
+    s.addEventListener('click', () => {
+      config.palette = s.dataset.palette;
+      syncPalette();
+    });
+  }
+  bindings.push(syncPalette);
+
   document.getElementById('reset').addEventListener('click', () => {
     resetConfig();
     for (const sync of bindings) sync();
