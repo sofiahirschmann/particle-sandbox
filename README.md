@@ -2,7 +2,7 @@
 
 A browser particle toy with hand-written physics. No framework, no physics library — the only dependency is Vite for the dev server. Attract and repel thousands of glowing particles with your mouse or finger; tune gravity, bounciness, and trails live with sliders.
 
-**Live demo:** _coming soon (GitHub Pages)_
+**Live demo:** https://sofiahirschmann.github.io/particle-sandbox/
 
 <!-- TODO: record a GIF of the sim and embed it here -->
 
