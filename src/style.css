@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a12;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color: #cfd3e6;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#sim {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #8b90ad;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+#panel-toggle {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+}
+
+#panel {
+  position: fixed;
+  top: 44px;
+  right: 12px;
+  z-index: 2;
+  width: 232px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(16, 17, 28, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 130, 180, 0.18);
+  border-radius: 12px;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#panel.collapsed {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  font-size: 12px;
+  color: #cfd3e6;
+  background: rgba(60, 65, 100, 0.35);
+  border: 1px solid rgba(120, 130, 180, 0.25);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+button:hover {
+  background: rgba(80, 88, 135, 0.5);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.mode {
+  flex: 1;
+}
+
+.mode.active {
+  background: rgba(96, 140, 255, 0.35);
+  border-color: rgba(130, 165, 255, 0.6);
+  color: #fff;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: #9aa0c0;
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider output {
+  color: #e8eaf6;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #6d8dff;
+}
+
+.toggles {
+  justify-content: space-between;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: #6d8dff;
+}
+
+#reset {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  #panel {
+    width: calc(100vw - 24px);
+    max-width: 320px;
+  }
+}

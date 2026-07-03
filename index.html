@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0a0a12" />
+    <title>Particle Sandbox</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+  </head>
+  <body>
+    <canvas id="sim"></canvas>
+
+    <div id="hud">
+      <span id="fps">— fps</span>
+      <span id="count">— particles</span>
+    </div>
+
+    <button id="panel-toggle" aria-expanded="true" aria-controls="panel">controls</button>
+
+    <aside id="panel">
+      <div class="row modes">
+        <button id="mode-attract" class="mode active">attract</button>
+        <button id="mode-repel" class="mode">repel</button>
+      </div>
+
+      <label class="slider">
+        <span>particles <output id="out-particleCount"></output></span>
+        <input type="range" id="in-particleCount" min="100" max="20000" step="100" />
+      </label>
+      <label class="slider">
+        <span>gravity <output id="out-gravity"></output></span>
+        <input type="range" id="in-gravity" min="-600" max="1200" step="10" />
+      </label>
+      <label class="slider">
+        <span>mouse force <output id="out-mouseForce"></output></span>
+        <input type="range" id="in-mouseForce" min="0" max="4000" step="50" />
+      </label>
+      <label class="slider">
+        <span>bounciness <output id="out-restitution"></output></span>
+        <input type="range" id="in-restitution" min="0" max="1" step="0.05" />
+      </label>
+      <label class="slider">
+        <span>trail fade <output id="out-trailFade"></output></span>
+        <input type="range" id="in-trailFade" min="0.02" max="1" step="0.02" />
+      </label>
+
+      <div class="row toggles">
+        <label class="check"><input type="checkbox" id="in-collisions" /> collisions</label>
+        <label class="check"><input type="checkbox" id="in-glow" /> glow</label>
+      </div>
+
+      <button id="reset">reset</button>
+    </aside>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
